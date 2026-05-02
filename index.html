@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 18th Birthday ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Poppins:wght@200;300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <!-- Floating music player -->
+  <div id="music-player" class="music-player hidden">
+    <button id="music-toggle" class="music-toggle" aria-label="pause music">
+      <span id="music-icon">⏸</span>
+    </button>
+    <div class="music-info">
+      <span id="music-note-spin">♪</span>
+      <span id="music-title">Orange Blood</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 0 — COUNTDOWN
+  ═══════════════════════════════════════════════ -->
+  <section id="countdown-section" class="fullscreen">
+    <canvas id="star-canvas"></canvas>
+    <div class="aurora"></div>
+
+    <div class="countdown-content">
+      <p class="countdown-pre">something magical is waiting for you</p>
+      <h1 class="countdown-title">✦ &nbsp;May 3rd&nbsp; ✦</h1>
+      <p class="countdown-sub">unlocks at midnight your time</p>
+
+      <div class="flip-timer" id="flip-timer">
+        <div class="flip-unit">
+          <div class="flip-num" id="cd-h">00</div>
+          <div class="flip-label">hours</div>
+        </div>
+        <div class="flip-sep">:</div>
+        <div class="flip-unit">
+          <div class="flip-num" id="cd-m">00</div>
+          <div class="flip-label">minutes</div>
+        </div>
+        <div class="flip-sep">:</div>
+        <div class="flip-unit">
+          <div class="flip-num" id="cd-s">00</div>
+          <div class="flip-label">seconds</div>
+        </div>
+      </div>
+
+      <p class="countdown-hint">✦ &nbsp;hang on, engene &nbsp;✦</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 1 — BIRTHDAY REVEAL
+  ═══════════════════════════════════════════════ -->
+  <section id="reveal-section" class="fullscreen hidden">
+    <canvas id="confetti-canvas"></canvas>
+    <canvas id="star-canvas-2"></canvas>
+    <div class="aurora aurora-2"></div>
+
+    <div class="reveal-content">
+      <p class="reveal-pre animate-in">you made it to</p>
+      <h1 class="reveal-title animate-in delay-1">Happy</h1>
+      <div class="reveal-18 animate-in delay-2">
+        <span class="num-18">18</span>
+        <span class="th-18">th</span>
+      </div>
+      <h1 class="reveal-title animate-in delay-3">Birthday</h1>
+      <h2 class="reveal-name animate-in delay-4">Nauana</h2>
+      <p class="reveal-heart animate-in delay-5">🤍</p>
+      <button class="enter-btn animate-in delay-6" id="enter-btn">enter your world ↓</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN SITE (unlocks after reveal)
+  ═══════════════════════════════════════════════ -->
+  <main id="main-site" class="hidden">
+    <canvas id="bg-canvas"></canvas>
+    <div class="aurora aurora-main"></div>
+
+    <!-- ── SECTION 2 · LETTER ─────────────────── -->
+    <section class="page-section" id="letter-section">
+      <div class="section-inner scroll-reveal">
+        <p class="section-tag">a letter for you</p>
+        <h2 class="section-heading">i see you.</h2>
+        <div class="letter-body">
+          <p>Nauana, you carry a world inside you that most people never bother to look at.<br/>
+          The love you give freely — to the music, to the people who make it —<br/>
+          is the kind of love that is rare and real and worth celebrating.</p>
+
+          <p>Eighteen years of a heart big enough to hold seven people like stars.<br/>
+          To feel every note like it was written for you.<br/>
+          To keep dancing even when the universe felt quiet.</p>
+
+          <p>Today is yours.<br/>
+          All of it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3 · FOREVER 7 ──────────────── -->
+    <section class="page-section" id="seven-section">
+      <div class="section-inner">
+        <p class="section-tag scroll-reveal">a dream between the stars</p>
+        <h2 class="section-heading scroll-reveal">Forever &nbsp;✦&nbsp; 7</h2>
+        <p class="section-sub scroll-reveal">some constellations are eternal —<br/>no matter how far the stars travel, the pattern stays in the sky.</p>
+
+        <div class="galaxy-ring" id="galaxy-ring">
+          <!-- Members rendered by JS as glowing orbs -->
+        </div>
+
+        <p class="galaxy-quote scroll-reveal">
+          "even when a star wanders to a different sky,<br/>
+          the light it left behind never stops reaching you."
+        </p>
+      </div>
+    </section>
+
+    <!-- ── SECTION 4 · PRESENT — 6 MEMBERS ───── -->
+    <section class="page-section" id="present-section">
+      <div class="section-inner">
+        <p class="section-tag scroll-reveal">right now, right here</p>
+        <h2 class="section-heading scroll-reveal">ENHYPEN ✦ 6</h2>
+        <p class="section-sub scroll-reveal">still shining. still yours.</p>
+
+        <div class="members-grid" id="members-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 5 · MUSIC ───────────────────── -->
+    <section class="page-section" id="music-section">
+      <div class="section-inner">
+        <p class="section-tag scroll-reveal">the songs that live inside you</p>
+        <h2 class="section-heading scroll-reveal">Ingrained</h2>
+        <p class="section-sub scroll-reveal">you don't just listen to the music —<br/>you carry it.</p>
+
+        <div class="note-stage" id="note-stage">
+          <!-- Floating notes rendered by JS -->
+        </div>
+
+        <div class="song-list scroll-reveal">
+          <div class="song-card">Drunk-Dazed</div>
+          <div class="song-card">Fever</div>
+          <div class="song-card">Given-Taken</div>
+          <div class="song-card">Blessed-Cursed</div>
+          <div class="song-card">Future Perfect</div>
+          <div class="song-card">Bite Me</div>
+          <div class="song-card">Border : Carnival</div>
+          <div class="song-card">Forget Me Not</div>
+          <div class="song-card">Go Big or Go Home</div>
+          <div class="song-card">Polaroid Love</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 6 · DANCE ───────────────────── -->
+    <section class="page-section" id="dance-section">
+      <div class="section-inner">
+        <p class="section-tag scroll-reveal">your language</p>
+        <h2 class="section-heading scroll-reveal">Keep &nbsp;Dancing</h2>
+        <div class="dance-visual scroll-reveal">
+          <div class="dancer" id="dancer"></div>
+          <div class="dance-rings">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="ring r3"></div>
+          </div>
+        </div>
+        <p class="dance-text scroll-reveal">
+          Every move you make is proof that your body knows joy<br/>
+          even when your heart is heavy.<br/>
+          Dance like they're watching — because they would love it.
+        </p>
+        <div class="lightstick-crowd scroll-reveal" id="lightstick-crowd"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 7 · 18 ──────────────────────── -->
+    <section class="page-section" id="eighteen-section">
+      <div class="section-inner">
+        <p class="section-tag scroll-reveal">a new chapter</p>
+        <h2 class="section-heading scroll-reveal">Eighteen.</h2>
+
+        <div class="eighteen-grid scroll-reveal" id="eighteen-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 8 · CLOSING ─────────────────── -->
+    <section class="page-section" id="closing-section">
+      <div class="section-inner">
+        <div class="closing-wrap scroll-reveal">
+          <div class="closing-lightsticks" id="closing-lightsticks"></div>
+          <div class="closing-stars">✦ ✦ ✦</div>
+          <h2 class="closing-heading">You are loved,<br/>you are seen,<br/>you are home.</h2>
+          <p class="closing-sub">
+            Wherever ENHYPEN goes, whatever form they take —<br/>
+            the music, the memories, the magic you built<br/>
+            around them is yours forever.
+          </p>
+          <p class="closing-date">03 · 05 · 2026</p>
+          <div class="closing-glow"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
